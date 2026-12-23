@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Google Trends & News Monitor | Compare US snapshots</title>
+<meta name="description" content="Find new US search terms and filter repeated news alerts. Compare two Google Trends or Google News JSON exports locally and download the changes as CSV.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#102538;font:16px/1.55 system-ui}main{max-width:920px;margin:auto;padding:32px 5%}header,nav,.line{display:flex;gap:14px;align-items:center;flex-wrap:wrap}header,.line{justify-content:space-between}header{border-bottom:1px solid #bcc7c6;padding-bottom:18px;font-weight:700}a{color:#006453}h1{font:normal clamp(42px,7vw,72px)/1.05 Georgia;margin:36px 0 16px;letter-spacing:-.04em}p{max-width:660px}button,.cta{font:600 15px system-ui;cursor:pointer;padding:12px 17px;border-radius:9px;border:1px solid #bac7cb;color:inherit;background:white;text-decoration:none}button[aria-pressed=true],.cta{background:#102538;color:white}button:hover,.cta:hover{outline:2px solid #28be96}section{background:white;padding:22px;margin:20px 0;border-radius:16px;border:1px solid #d5dfdc}strong{font-size:22px}small{color:#466166}label{min-width:0;flex:1 1 220px}input{display:block;max-width:100%;margin:8px 0}li{padding:12px 0;border-top:1px solid #dde4e0;overflow-wrap:anywhere}ul{padding:0;list-style:none}button:disabled{opacity:.5}footer{margin:36px 0;font-size:14px}#tag{color:#006453;background:#cbf6e5;padding:4px 10px;border-radius:20px;font-weight:700;font-size:13px}
+</style>
+<main><header><span>● Buddy Makers Lab</span><a href="https://github.com/buddymakerslab/google-trends-news-monitor">Code &amp; notebook ↗</a></header>
+<h1>What changed overnight?</h1>
+<p>Compare two US search or news snapshots. Keep the new entries and download a clean CSV. Files stay in this browser.</p>
+<nav><button id="tr">Trending searches</button><button id="ne">News alerts</button></nav>
+<section><div class="line"><strong id="count"></strong><span id="tag"></span></div>
+<div aria-live="polite" id="status"></div><ul id="rows"></ul>
+<div class="line"><button id="download">Download CSV ↓</button><button id="reset">Reset demo</button></div></section>
+<h2>Compare your own exports</h2>
+<p id="help"></p><a id="run" class="cta"></a>
+<p><small>These are our Apify tools. An Apify account is required to run them. Platform usage fees may apply.</small></p>
+<section><div class="line"><label>Earlier JSON<input type="file" id="before" accept=".json"></label><label>Later JSON<input type="file" id="after" accept=".json"></label></div>
+<small>Choose two nonempty JSON arrays, up to 5 MB each. Use the same query, market and result limit.</small></section>
+<footer>Independent project by Buddy Makers Lab · Fictional demo data · No connection to Google</footer></main>
+<script>
+const fixtures=[[[{"title":"City marathon","country":"US","traffic":"200+"}],[{"title":"city marathon","country":"US","traffic":"500+"},{"title":"Weekend train schedule","country":"US","traffic":"200+"}]],[[{"title":"Music app launches a new player","publisher":"Sample Wire","url":"https://example.com/player","country":"US"}],[{"title":"Music app launches a new player","publisher":"Sample Wire","url":"https://example.com/player","country":"US"},{"title":"Music app adds offline playlists","publisher":"Demo Daily","url":"https://example.com/playlists","country":"US"}]]]
+const $=id=>document.getElementById(id)
+let mode=0, result=[], revision=0
+function diff(a,b,news){
+ if(![a,b].every(x=>Array.isArray(x)&&x.length))throw Error('Select two nonempty JSON arrays.')
+ function key(r){
+  if(!r||typeof r.title!=='string'||!r.title.trim()||typeof r.country!=='string'||!r.country.trim()||(news?typeof r.url!=='string'||!r.url.trim():!('traffic' in r)))throw Error('Check the selected tab and use complete Actor exports.')
+  return news?r.url.trim():r.country.toUpperCase()+'|'+r.title.normalize('NFC').toLowerCase().trim().replace(/\s+/g,' ')
+ }
+ const seen=new Set(a.map(key))
+ return b.filter(r=>{let k=key(r);if(seen.has(k))return false;seen.add(k);return true})
+}
+function render(a,b,demo){
+ result=diff(a,b,mode)
+ $('rows').replaceChildren()
+ $('tag').textContent=demo?'Fictional US example':'Local files'
+ $('count').textContent=result.length+' new '+(mode?(result.length===1?'story':'stories'):(result.length===1?'search term':'search terms'))
+ $('status').textContent=(b.length-result.length)+' repeated rows removed from '+b.length+' later rows.'
+ for(const r of result.slice(0,50)){
+ const li=document.createElement('li')
+ li.textContent=[r.country,r.title,mode?r.publisher:r.traffic].filter(Boolean).join('  ·  ')
+ $('rows').append(li)}
+ if(result.length>50)$('status').textContent+=' Showing the first 50. CSV includes all rows.'
+ $('download').disabled=!result.length
+}
+function change(n){
+ revision++;mode=n
+ $('tr').setAttribute('aria-pressed',!n);$('ne').setAttribute('aria-pressed',!!n)
+ $('before').value=$('after').value=''
+ $('help').textContent=n?'Run the US Spotify search twice at different times. Export JSON each time. We compare exact story URLs, so two publishers covering one event may both appear.':'Run the US Trending Now example at two different times. Export each result as JSON. We compare terms by country, ignoring case and extra spaces. New means absent from your earlier sample. Traffic labels are estimates.'
+ $('run').href=["https://apify.com/buddy4u/google-trends-trending-now/examples/google-trends-us-10-trending-searches-today?utm_source=github_pages&utm_medium=demo&utm_campaign=us_trends","https://apify.com/buddy4u/google-news-keyword-monitor/examples/spotify-news-in-the-us-last-7-days?utm_source=github_pages&utm_medium=demo&utm_campaign=us_news"][n]
+ $('run').textContent=n?'Try Google News US ↗':'Try Google Trends US ↗'
+ render(...fixtures[n],true)
+}
+async function loadFiles(){
+ let token=++revision
+ result=[];$('rows').replaceChildren();$('count').textContent='Compare files';$('tag').textContent='Local files';$('download').disabled=true
+ const files=[$('before').files[0],$('after').files[0]]
+ $('status').textContent='Choose both files to compare.'
+ if(!files.every(Boolean))return
+ try{
+ if(files.some(f=>f.size>5000000))throw Error('Use files smaller than 5 MB.')
+ let pair=await Promise.all(files.map(async f=>JSON.parse(await f.text())))
+ if(token===revision)render(...pair,false)
+ }catch(e){if(token===revision)$('status').textContent=e instanceof SyntaxError?'Invalid JSON. Export an array, not JSON Lines.':e.message}
+}
+$('before').onchange=$('after').onchange=loadFiles
+$('tr').onclick=()=>change(0);$('ne').onclick=()=>change(1);$('reset').onclick=()=>change(mode)
+function quote(x){
+ let s=String(x??'')
+ if(/^[\s]*[=+@-]/.test(s))s="'"+s
+ return '"'+s.replaceAll('"','""')+'"'
+}
+$('download').onclick=()=>{
+ let keys=mode?['country','title','publisher','url','publishedAt']:['country','title','traffic','rank','publishedAt','newsSearch']
+ let csv=[keys.join(','),...result.map(r=>keys.map(k=>quote(r[k])).join(','))].join('\r\n')
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=mode?'new-stories.csv':'new-trends.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+change(location.hash==='#news'?1:0)
+</script></html>
