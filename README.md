@@ -11,9 +11,13 @@ Start with two fictional snapshots. Each example has one repeated row and one ne
 | Which terms just appeared? | [Compare searches](https://buddymakerslab.github.io/google-trends-news-monitor/#trends) | [US Trending Now](https://apify.com/buddy4u/google-trends-trending-now/examples/google-trends-us-10-trending-searches-today?utm_source=github&utm_medium=readme&utm_campaign=us_trends) |
 | Which stories are new? | [Filter duplicate links](https://buddymakerslab.github.io/google-trends-news-monitor/#news) | [US Spotify news](https://apify.com/buddy4u/google-news-keyword-monitor/examples/spotify-news-in-the-us-last-7-days?utm_source=github&utm_medium=readme&utm_campaign=us_news) |
 
+## Working in Google Sheets?
+
+[Copy the Sheets function and test it with three sample rows](https://gist.github.com/buddymakerslab/fb803ea432c408ea012380752f854f36). Compare two CSVs, ignore repeated stories and keep only new US results. No Python required.
+
 ## Compare two real exports
 
-1. Choose a live example above. Keep the US defaults or change the news keyword. Both tools are published by Buddy Makers Lab on Apify. Running them requires an Apify account and may incur platform usage fees.
+1. Choose a live example above. Keep the US defaults or change the news keyword. Both tools are published by Buddy Makers Lab on Apify. Running them requires an Apify account. At the base rate of $0.50 per 1,000 results, a 10-row snapshot costs $0.005. There is no start fee.
 2. Export the results as a **JSON array**. Repeat later with the same query, country and limit.
 3. In the demo, select the matching tab and choose both files. Download the new rows as CSV. For offline use, save [index.html](index.html) and open it locally.
 
