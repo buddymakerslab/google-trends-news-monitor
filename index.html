@@ -1,20 +1,23 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Google Trends & News Monitor | Compare US snapshots</title>
+<title>US Google Trends & Google News | Compare searches and headlines</title>
 <meta name="description" content="Find new US search terms and filter repeated news alerts. Compare two Google Trends or Google News JSON exports locally and download the changes as CSV.">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#102538;font:16px/1.55 system-ui}main{max-width:920px;margin:auto;padding:32px 5%}header,nav,.line{display:flex;gap:14px;align-items:center;flex-wrap:wrap}header,.line{justify-content:space-between}header{border-bottom:1px solid #bcc7c6;padding-bottom:18px;font-weight:700}a{color:#006453}h1{font:normal clamp(42px,7vw,72px)/1.05 Georgia;margin:36px 0 16px;letter-spacing:-.04em}p{max-width:660px}button,.cta{font:600 15px system-ui;cursor:pointer;padding:12px 17px;border-radius:9px;border:1px solid #bac7cb;color:inherit;background:white;text-decoration:none}button[aria-pressed=true],.cta{background:#102538;color:white}button:hover,.cta:hover{outline:2px solid #28be96}section{background:white;padding:22px;margin:20px 0;border-radius:16px;border:1px solid #d5dfdc}strong{font-size:22px}small{color:#466166}label{min-width:0;flex:1 1 220px}input{display:block;max-width:100%;margin:8px 0}li{padding:12px 0;border-top:1px solid #dde4e0;overflow-wrap:anywhere}ul{padding:0;list-style:none}button:disabled{opacity:.5}footer{margin:36px 0;font-size:14px}#tag{color:#006453;background:#cbf6e5;padding:4px 10px;border-radius:20px;font-weight:700;font-size:13px}
+.action{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 12px}.action a{background:#006453}summary{cursor:pointer;color:#006453}h1{margin-top:22px;font-size:clamp(35px,6vw,60px)}nav button{flex:1}nav button[aria-pressed=true]{background:#102538}a:focus-visible,button:focus-visible{outline:3px solid #e87c40}@media(max-width:540px){main{padding:15px 5%}nav{gap:6px}nav button{font-size:14px;padding:10px 5px}.action a{width:100%;text-align:center}section{padding:14px}header{font-size:14px}}
 </style>
 <main><header><span>● Buddy Makers Lab</span><a href="https://github.com/buddymakerslab/google-trends-news-monitor">GitHub ↗</a></header>
-<h1>What changed overnight?</h1>
-<p>Compare two US search or news snapshots. Keep the new entries and download a clean CSV. Files stay in this browser.</p>
-<nav><button id="tr">Trending searches</button><button id="ne">News alerts</button></nav>
+<h1>What changed in US search?</h1>
+<p>Find new search terms or filter repeat headlines. Try the sample below or get a US snapshot from Apify.</p>
+<nav><button id="tr">Google Trends</button><button id="ne">Google News</button></nav>
+<div class="action"><a id="run" class="cta"></a><small id="priceNote">Apify · $0.005 for 10 results at the base rate. No start fee.</small></div>
+<details><summary>What happens when I open the example?</summary><p id="steps"></p><p>At the base price, 30 runs of 10 results cost $0.15. Apify plan discounts may lower this. <a id="plan">See pricing</a></p></details>
 <section><div class="line"><strong id="count"></strong><span id="tag"></span></div>
 <div aria-live="polite" id="status"></div><ul id="rows"></ul>
 <div class="line"><button id="download">Download CSV ↓</button><button id="reset">Reset demo</button></div></section>
 <h2>Compare your own exports</h2>
-<p id="help"></p><a id="run" class="cta"></a>
-<p><small>These are our Apify tools. An Apify account is required to run them. Platform usage fees may apply.</small></p>
+<p id="help"></p>
+<p><small>Your comparison runs locally in this browser. Only the Apify examples require an account.</small></p>
 <section><div class="line"><label>Earlier JSON<input type="file" id="before" accept=".json"></label><label>Later JSON<input type="file" id="after" accept=".json"></label></div>
 <small>Choose two nonempty JSON arrays, up to 5 MB each. Use the same query, market and result limit.</small></section>
 <p>Prefer Python? <a href="https://colab.research.google.com/github/buddymakerslab/google-trends-news-monitor/blob/main/monitor.ipynb">Open the comparison notebook in Google Colab ↗</a></p><footer>Independent project by Buddy Makers Lab · Fictional demo data · Not affiliated with Google</footer></main>
@@ -50,7 +53,10 @@ function change(n){
  $('before').value=$('after').value=''
  $('help').textContent=n?'Run the US Spotify search twice at different times. Export JSON each time. We compare exact story URLs, so two publishers covering one event may both appear.':'Run the US Trending Now example at two different times. Export each result as JSON. We compare terms by country, ignoring case and extra spaces. New means absent from your earlier sample. Traffic labels are estimates.'
  $('run').href=["https://apify.com/buddy4u/google-trends-trending-now/examples/google-trends-us-10-trending-searches-today?utm_source=github_pages&utm_medium=demo&utm_campaign=us_trends","https://apify.com/buddy4u/google-news-keyword-monitor/examples/spotify-news-in-the-us-last-7-days?utm_source=github_pages&utm_medium=demo&utm_campaign=us_news"][n]
- $('run').textContent=n?'Try Google News US ↗':'Try Google Trends US ↗'
+ document.querySelector('h1').textContent=n?'Which headlines are new?':'What changed in US search?'
+ $('run').textContent=n?'Open US Spotify news · up to 10 stories ↗':'Open US Google Trends · up to 10 terms ↗'
+ $('steps').textContent=n?'The example searches US English news for Spotify over the past week. Select Try for free on Apify. You can change the brand and keep when:7d for a rolling week. Export the dataset as JSON.':'The example requests up to 10 trending searches for the United States. Select Try for free on Apify. Export the result as JSON to compare with a later snapshot.'
+ $('plan').href=$('run').href.split('/examples/')[0]+'/pricing'
  render(...fixtures[n],true)
 }
 async function loadFiles(){
@@ -77,5 +83,6 @@ $('download').onclick=()=>{
  let csv=[keys.join(','),...result.map(r=>keys.map(k=>quote(r[k])).join(','))].join('\r\n')
  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=mode?'new-stories.csv':'new-trends.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 }
+window.addEventListener('hashchange',()=>change(location.hash==='#news'?1:0))
 change(location.hash==='#news'?1:0)
 </script></html>
