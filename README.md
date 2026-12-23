@@ -17,7 +17,7 @@ Start with two fictional snapshots. Each example has one repeated row and one ne
 
 ## Compare two real exports
 
-1. Choose a live example above. Keep the US defaults or change the news keyword. Both tools are published by Buddy Makers Lab on Apify. Running them requires an Apify account. At the base rate of $0.50 per 1,000 results, a 10-row snapshot costs $0.005. There is no start fee.
+1. Choose a live example above. Keep the US defaults or change the news keyword. Both tools are published by Buddy Makers Lab on Apify. Running them requires an Apify account. At the base rate of $0.10 per 1,000 results, a 10-row snapshot costs $0.001. There is no start fee.
 2. Export the results as a **JSON array**. Repeat later with the same query, country and limit.
 3. In the demo, select the matching tab and choose both files. Download the new rows as CSV. For offline use, save [index.html](index.html) and open it locally.
 
