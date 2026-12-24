@@ -53,6 +53,12 @@ function change(n){
  $('before').value=$('after').value=''
  $('help').textContent=n?'Run the US Spotify search twice at different times. Export JSON each time. We compare exact story URLs, so two publishers covering one event may both appear.':'Run the US Trending Now example at two different times. Export each result as JSON. We compare terms by country, ignoring case and extra spaces. New means absent from your earlier sample. Traffic labels are estimates.'
  $('run').href=["https://apify.com/buddy4u/google-trends-trending-now/examples/google-trends-us-10-trending-searches-today?utm_source=github_pages&utm_medium=demo&utm_campaign=us_trends","https://apify.com/buddy4u/google-news-keyword-monitor/examples/spotify-news-in-the-us-last-7-days?utm_source=github_pages&utm_medium=demo&utm_campaign=us_news"][n]
+ // Keep the demo as the immediate source. Only pass known campaign labels.
+ const entry = new URLSearchParams(location.search)
+ const channel = entry.get('utm_source')
+ if (entry.get('utm_campaign') === 'us_monitor' && ['reddit', 'techtools', 'phyco', 'shareyourstartup'].includes(channel)) {
+   $('run').href += '&utm_content=via_' + channel
+ }
  document.querySelector('h1').textContent=n?'Which headlines are new?':'What changed in US search?'
  $('run').textContent=n?'Open US Spotify news · up to 10 stories ↗':'Open US Google Trends · up to 10 terms ↗'
  $('steps').textContent=n?'The example searches US English news for Spotify over the past week. Select Try for free on Apify. You can change the brand and keep when:7d for a rolling week. Export the dataset as JSON.':'The example requests up to 10 trending searches for the United States. Select Try for free on Apify. Export the result as JSON to compare with a later snapshot.'
