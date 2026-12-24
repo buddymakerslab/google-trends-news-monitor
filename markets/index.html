@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Market Input Builder | Google Trends, News &amp; App Reviews by Country</title>
+<meta name="description" content="Build and copy JSON inputs for Google Trends, Google News, Google Play and Apple App Store reviews across 11 markets. Free, no login or API key to prepare inputs.">
+<link rel="canonical" href="https://buddymakerslab.github.io/google-trends-news-monitor/markets/">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:#102638;font:16px/1.52 system-ui,sans-serif}main{max-width:1050px;margin:auto;padding:24px 5%}header,.row,footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}header{padding-bottom:16px;border-bottom:1px solid #b8c9c5}a{color:#00604f;text-underline-offset:3px}h1{font:normal clamp(36px,5.7vw,64px)/1.05 Georgia;letter-spacing:-.04em;margin:26px 0 12px}h2{font-size:23px;margin:0 0 8px}p{margin:8px 0 16px;max-width:730px}header,button,a.open,select{font:650 15px system-ui}select,button,.open{padding:12px;border-radius:9px;border:1px solid #b3c6c2;background:#fff;color:inherit;cursor:pointer}select{min-width:200px;margin-left:10px}nav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}button[aria-pressed=true]{background:#102638;color:white;border-color:#102638}a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #d96b39;outline-offset:2px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;background:white;border:1px solid #d2dfda;padding:24px;border-radius:18px}article{min-width:0}pre{margin:6px 0 13px;background:#102638;color:#e0fff1;padding:16px;border-radius:11px;font:14px/1.55 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}#copy,.open{background:#006453;color:white;display:inline-block;text-decoration:none;border:none;padding:12px 17px}#feedback{color:#006453;font-size:14px}.tag{font-size:13px;font-weight:700;color:#005c49;letter-spacing:.05em}.muted,footer{font-size:14px;color:#466166}ol{padding-left:20px}li{margin:8px 0}footer{border-top:1px solid #b8c9c5;padding:18px 0;margin-top:20px}details{margin-top:22px}summary{font-weight:650;color:#006453;cursor:pointer}@media(max-width:700px){nav{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr;padding:17px;gap:16px}main{padding:15px 4%}select{min-width:0;margin-left:4px}header,button,select{font-size:14px}pre{font-size:13px}}
+</style>
+</head>
+<body><main>
+<header><strong>● Buddy Makers Lab</strong><a href="../">Compare two exports</a></header>
+<h1>Market Input Builder</h1>
+<p>Explore search demand, press coverage and app feedback in the same market. Choose a country and a source to get a small JSON sample for Apify.</p>
+<div class="row"><label><strong>Market</strong> <select id="market"><option value="SG">Singapore</option><option value="GB">United Kingdom</option><option value="CA">Canada</option><option value="AU">Australia</option><option value="IN">India</option><option value="DE">Germany</option><option value="FR">France</option><option value="ES">Spain</option><option value="IT">Italy</option><option value="BR">Brazil</option><option value="US">United States</option></select></label><span class="muted">Free builder · No account needed here</span></div>
+<nav aria-label="Data source"><button type="button" aria-pressed="true">Google Trends</button><button type="button" aria-pressed="false">Google News</button><button type="button" aria-pressed="false">Google Play</button><button type="button" aria-pressed="false">App Store</button></nav>
+<section class="grid">
+<article><span class="tag">01 &nbsp; PREPARE INPUT</span><h2 id="heading">Choose a source</h2>
+<div id="marketNote" aria-live="polite"></div><pre id="json" tabindex="0"></pre>
+<div class="row"><button id="copy">Copy JSON</button><span id="feedback" role="status"></span></div></article>
+<article><span class="tag">02 &nbsp; GET LIVE DATA</span><h2 id="action">Open the Actor</h2>
+<p id="hint"></p><ol><li>Open Apify and choose <strong>Try for free</strong>. Sign in if asked.</li><li>In <strong>Input → JSON</strong>, replace the existing input with your copy. Check the country and limit.</li><li>Select <strong>Start</strong> when ready. Export the dataset as CSV or JSON.</li></ol>
+<a class="open" id="open" target="_blank" rel="noopener">Open on Apify ↗</a>
+<p class="muted" id="cost"></p></article></section>
+<noscript>Enable JavaScript to prepare an input. You can also open any Actor below.</noscript>
+<details><summary>How should I compare markets?</summary>
+<p>For a release review, compare the same app in two countries. Pick a date range both samples cover, check the language of the reviews and count repeated review IDs only once per store. A small sample cannot estimate how all users feel.</p>
+<p>Google Trends shows current search topics. Google News uses the selected edition and a seven-day query. Search traffic, media attention and reviews measure different things. Check dates and original sources before linking them.</p>
+<p>The country you select describes the requested data. It does not identify your location. The builder prepares JSON locally and does not run an Actor. Live data availability varies by source and country.</p></details>
+<footer><span>Independent tools by Buddy Makers Lab</span><a href="https://apify.com/buddy4u/google-trends-trending-now?utm_source=github_pages&amp;utm_medium=market_guide&amp;utm_campaign=international_trends">Google Trends</a> <a href="https://apify.com/buddy4u/google-news-keyword-monitor?utm_source=github_pages&amp;utm_medium=market_guide&amp;utm_campaign=international_news">Google News</a> <a href="https://apify.com/buddy4u/google-play-reviews-scraper?utm_source=github_pages&amp;utm_medium=market_guide&amp;utm_campaign=international_android">Google Play</a> <a href="https://apify.com/buddy4u/app-store-reviews-scraper?utm_source=github_pages&amp;utm_medium=market_guide&amp;utm_campaign=international_ios">App Store</a></footer>
+</main><script>
+'use strict';
+const countries=[["SG","Singapore","en","English"],["GB","United Kingdom","en","English"],["CA","Canada","en","English"],["AU","Australia","en","English"],["IN","India","en","English"],["DE","Germany","de","German"],["FR","France","fr","French"],["ES","Spain","es","Spanish"],["IT","Italy","it","Italian"],["BR","Brazil","pt","Portuguese"],["US","United States","en","English"]];
+const actors=["https://apify.com/buddy4u/google-trends-trending-now","https://apify.com/buddy4u/google-news-keyword-monitor","https://apify.com/buddy4u/google-play-reviews-scraper","https://apify.com/buddy4u/app-store-reviews-scraper"];
+const names=['Google Trends','Google News','Google Play','App Store'];
+const codes=['trends','news','android','ios'];
+function makePreset(i,market){
+  const [cc,label,lang,language]=market;
+  const key=cc.toLowerCase();
+  const inputs=[
+    {country:cc,maxItems:10},
+    {query:'Spotify when:7d',country:cc,language:lang,maxItems:10},
+    {appIds:['com.spotify.music'],country:key,languages:[key==='br'?'pt-BR':lang],maxReviewsPerApp:20,onlyNewReviews:false},
+    {appIds:['324684580'],countries:[key],maxReviewsPerApp:20,onlyNewReviews:false}
+  ];
+  const hint=[
+    'Look for a search worth investigating. Rank follows feed order. Traffic labels are estimates.',
+    'Look for coverage of Spotify in the past seven days. Replace Spotify with a brand or a search term from Trends.',
+    'Check the rating, text and review ID. Google Play can return other languages. The market setting does not establish where a reviewer lives.',
+    'Read recent Spotify reviews in this storefront. Compare dates with Google Play before comparing feedback. The two samples may span different weeks.'
+  ];
+  const detail=[label+' · up to 10 searches',label+' · '+language+' · up to 10 headlines',label+' · '+language+' · up to 20 reviews',label+' · up to 20 reviews'];
+  return {input:inputs[i],hint:hint[i],detail:detail[i],link:actors[i]+'?utm_source=github_pages&utm_medium=market_guide&utm_campaign=international_'+codes[i]+'&utm_content=preset_'+key};
+}
+const el=id=>document.getElementById(id);
+const buttons=Array.from(document.querySelectorAll('nav button'));
+let active=0;
+function render(){
+  const market=countries.find(c=>c[0]===el('market').value)||countries[0];
+  const item=makePreset(active,market);
+  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===active)));
+  el('heading').textContent=names[active]+(active>1?' reviews':'');
+  el('marketNote').textContent=item.detail;
+  el('hint').textContent=item.hint;
+  el('json').textContent=JSON.stringify(item.input,null,2);
+  el('feedback').textContent='';
+  el('action').textContent=active<2?'Build a market brief':'Check recent app feedback';
+  el('open').textContent='Open '+names[active]+' Actor ↗';
+  el('open').href=item.link;
+  el('cost').textContent='Apify account required. '+(active<2?'10 results cost $0.001 on the Free plan.':'20 reviews cost $0.002 in review fees.')+' Opening the link does not start a run.';
+}
+function restore(){
+ const [market,source]=location.hash.slice(1).split('-');
+ el('market').value=countries.some(c=>c[0]===market)?market:'SG';
+ active=Math.max(0,codes.indexOf(source));render();
+}
+function choose(){history.replaceState(null,'','#'+el('market').value+'-'+codes[active]);render()}
+buttons.forEach((b,i)=>b.onclick=()=>{active=i;choose()});
+el('market').onchange=choose;
+el('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(el('json').textContent);el('feedback').textContent='Copied. Paste in Input → JSON.'}
+ catch{const r=document.createRange();r.selectNodeContents(el('json'));const s=getSelection();s.removeAllRanges();s.addRange(r);el('feedback').textContent='Selected. Use Copy.'}
+};
+window.addEventListener('hashchange',restore);restore();
+</script></body></html>
